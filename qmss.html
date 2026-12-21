@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan QMSS</title>
+<meta name="claude:search" content="Laporan QMSS: form laporan harian serah terima shift untuk inspeksi kualitas baja tahan karat. Ada kolom kode produksi harian untuk SMI, GCNS, QFF, ITSS, catatan pemeriksaan rendaman dan panas, lalu salin teks laporan. Ada juga tab pembagian tugas karyawan per shift. Mirip template laporan shift atau handover report.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--tx:#1b1f24;--mu:#5d6773;--bd:#d9dde3;--ac:#0b6bcb;--ac2:#fff;--dg:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171a;--card:#1e2328;--tx:#e8ebee;--mu:#9aa5b1;--bd:#333b44;--ac:#4a9eff;--ac2:#0b1a2b;--dg:#ff7b6b}}
+:root[data-theme="dark"]{--bg:#14171a;--card:#1e2328;--tx:#e8ebee;--mu:#9aa5b1;--bd:#333b44;--ac:#4a9eff;--ac2:#0b1a2b;--dg:#ff7b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:6px 0 12px}
+h2{font-size:15px;margin:0 0 10px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:3px}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px}
+textarea{min-height:76px;resize:vertical}
+.f{margin-bottom:10px}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:10px 14px}
+button.p{background:var(--ac);color:var(--ac2);border-color:var(--ac);font-weight:600}
+button.d{color:var(--dg)}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+pre{white-space:pre-wrap;word-break:break-word;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px;margin:0 0 10px}
+.hint{font-size:12px;color:var(--mu);margin:4px 0 0}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}.tabs button.on{background:var(--ac);color:var(--ac2);border-color:var(--ac);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.chip{background:var(--bg);border:1px solid var(--bd);border-radius:999px;padding:4px 10px;font-size:14px;cursor:pointer}
+.g2,.g3{display:grid;gap:8px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.warn{color:var(--dg);font-size:13px;margin:4px 0 0}summary{cursor:pointer;font-weight:600;margin-bottom:8px}[hidden]{display:none!important}
+.tabs button{padding:10px 6px;font-size:14px}
+:root{--bg1:#c3cfdc;--bg2:#eef2f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0b1016;--bg2:#1b2733}}
+:root[data-theme="dark"]{--bg1:#0b1016;--bg2:#1b2733}
+body{background-color:var(--bg);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 2px,transparent 2px 9px),linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;min-height:100vh}
+h1{background:linear-gradient(90deg,#16324f,#2b5d8a);color:#fff;padding:14px 16px;border-radius:12px;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.card{box-shadow:0 2px 10px rgba(0,0,0,.12)}
+</style>
+</head>
+<body>
+<main>
+<h1>📋 Laporan QMSS</h1>
+<div class="tabs"><button type="button" class="on" data-tab="lap">Laporan shift</button><button type="button" data-tab="tgs">Pembagian tugas</button><button type="button" data-tab="gs">Grup safety</button></div>
+
+<div class="card">
+<h2>Shift</h2>
+<div class="row">
+<div class="f"><label for="shift">Shift</label><select id="shift"><option>A</option><option>B</option><option>C</option></select></div>
+<div class="f"><label for="tgl">Tanggal</label><input id="tgl" type="date"></div>
+<div class="f"><label for="mulai">Mulai</label><input id="mulai" type="time" value="16:00"></div>
+<div class="f"><label for="selesai">Selesai</label><input id="selesai" type="time" value="00:00"></div>
+</div>
+</div>
+
+<div id="tab-lap">
+<div class="card"><h2>Kehadiran</h2><div class="row">
+<div class="f"><label for="hadir">Yang hadir 实到 (orang)</label><input id="hadir" type="number" inputmode="numeric" min="0"></div>
+<div class="f"><label for="pulang">Pulang aman 安全离岗 (orang)</label><input id="pulang" type="number" inputmode="numeric" min="0"></div>
+</div></div>
+
+<div class="card">
+<h2>Jumlah batang (支)</h2>
+<div class="row">
+<div class="f"><label for="ip">Inspeksi panas</label><input id="ip" type="number" inputmode="numeric" min="0"></div>
+<div class="f"><label for="td">Turun tingkat 降级</label><input id="td" type="number" inputmode="numeric" min="0"></div>
+<div class="f"><label for="smh">SM 手磨</label><input id="smh" type="number" inputmode="numeric" min="0"></div>
+<div class="f"><label for="sm">SM</label><input id="sm" type="number" inputmode="numeric" min="0"></div>
+<div class="f"><label for="xm">XM</label><input id="xm" type="number" inputmode="numeric" min="0"></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Pemeriksaan rendaman</h2>
+<div id="rendam"></div>
+</div>
+
+<div class="card">
+<h2>Pemeriksaan panas</h2>
+<div id="panas"></div>
+</div>
+
+<div class="card">
+<h2>Penting dipantau (kualitas)</h2>
+<textarea id="penting" placeholder="Satu hal per baris"></textarea>
+<p class="hint">Satu baris = satu poin, nomor otomatis.</p>
+</div>
+
+<div class="card">
+<h2>Hal yang belum selesai</h2>
+<textarea id="belum" placeholder="Satu hal per baris"></textarea>
+</div>
+
+<div class="card">
+<h2>Hasil laporan</h2>
+<pre id="out"></pre>
+<div class="bar">
+<button type="button" class="p" id="copy">Salin laporan</button>
+<button type="button" class="d" id="reset">Kosongkan form</button>
+</div>
+<p class="hint" id="msg"></p>
+</div>
+</div>
+
+<div id="tab-tgs" hidden>
+<div class="card"><h2>Kehadiran</h2>
+<div class="f"><label for="t-total">应到 Jumlah anggota</label><input id="t-total" type="number" inputmode="numeric" min="0"></div>
+<div id="t-abs"></div>
+<div class="f"><label for="t-bel">Keterangan belajar di RSS (opsional)</label><input id="t-bel" placeholder="CUTI"></div>
+</div>
+<div class="card"><h2>Pembagian tugas</h2>
+<div id="t-sum" class="hint"></div>
+<div id="t-pos"></div>
+</div>
+<details class="card"><summary>Daftar anggota (satu nama per baris)</summary><textarea id="t-roster" style="min-height:220px"></textarea></details>
+<div class="card"><h2>Hasil pembagian tugas</h2>
+<pre id="t-out"></pre>
+<div class="bar"><button type="button" class="p" id="t-copy">Salin pembagian tugas</button><button type="button" class="d" id="t-reset">Kosongkan tugas</button></div>
+<p class="hint" id="t-msg"></p>
+</div>
+</div>
+<div id="tab-gs" hidden>
+<div class="card"><h2>Data grup</h2>
+<div class="f"><label for="g-div">Divisi 车间</label><input id="g-div" value="QM.SS"></div>
+<p class="hint">Shift dan tanggal mengikuti bagian atas halaman.</p>
+</div>
+<div class="card"><h2>Kehadiran</h2>
+<label style="display:flex;gap:8px;align-items:center;color:var(--tx);font-size:15px"><input type="checkbox" id="g-auto" checked style="width:auto"> Otomatis dari tab Pembagian tugas</label>
+<div class="row" style="margin-top:10px">
+<div class="f"><label for="g-total">应到 (orang)</label><input id="g-total" type="number" inputmode="numeric" min="0"></div>
+<div class="f"><label for="g-hadir">实到 (orang)</label><input id="g-hadir" type="number" inputmode="numeric" min="0"></div>
+<div class="f"><label for="g-ko">现场协管 Koordinator</label><input id="g-ko" type="number" inputmode="numeric" min="0"></div>
+<div class="f"><label for="g-cuti">Cuti 休假</label><input id="g-cuti" type="number" inputmode="numeric" min="0"></div>
+<div class="f"><label for="g-izin">Izin 请假</label><input id="g-izin" type="number" inputmode="numeric" min="0"></div>
+<div class="f"><label for="g-sakit">Sakit 病假</label><input id="g-sakit" type="number" inputmode="numeric" min="0"></div>
+<div class="f"><label for="g-off">OFF wajib 正常休</label><input id="g-off" type="number" inputmode="numeric" min="0"></div>
+<div class="f"><label for="g-bel">Belajar QM.RZ</label><input id="g-bel" type="number" inputmode="numeric" min="0"></div>
+</div>
+</div>
+<div class="card"><h2>Konten briefing</h2>
+<textarea id="g-brief" style="min-height:240px">Utamakan keselamatan kerja
+Bekerja sesuai dengan aturan dan sistem manajemen yang berlaku
+Gunakan APD lengkap dengan benar
+Identifikasi potensi bahaya di lokasi kerja dan saling menjaga saat bekerja
+Jaga jarak aman dari crane (5M), kendaraan (10M), penggurindaan (3M) dan kipas angin yang beroperasi
+Memperhatikan ketentuan rincian pengurangan nilai standarisasi keselamatan oleh general manager TTRI
+Penyampaian evaluasi kerja
+Penyampaian masalah kualitas
+Terapkan 5S</textarea>
+</div>
+<div class="card"><h2>Konten khusus</h2>
+<textarea id="g-khusus" style="min-height:260px">Dilarang mengoperasikan ponsel saat berjalan dan yang tidak berhubungan dengan pekerjaan
+Datang dan pulang kerja wajib melewati area pejalan kaki, tidak boleh berjalan di area yang berbahaya, perhatikan rambu lalu lintas
+Memahami SMK3 TTRI
+Pemberitahuan terkait keselamatan berkendara saat berangkat dan pulang kerja, wajib memakai helm, dilarang mabuk, dan pastikan kondisi kendaraan.
+Kecelakaan Lalu Lintas Divisi Manajemen Mutu (Quality Management Department) 12.8
+Kasus kecelakaan RMI TC terkena cairan besi
+Terapkan shisakanto di area kerja
+Kompetisi keterampilan departemen QM 2026
+Kecelakaan Jatuhnya Gulungan Baja saat Pengangkatan dengan Crane “17 Desember 2026” Penyimpanan gulungan mesin pengirisan #1, Pabrik Cold Rolling IRNC</textarea>
+<p class="hint">Ganti isinya setiap hari sesuai informasi terbaru. Satu baris = satu poin.</p>
+</div>
+<div class="card"><h2>Pelatihan terakhir</h2>
+<textarea id="g-latih" placeholder="Satu poin per baris"></textarea>
+</div>
+<div class="card"><h2>Penyampaian portal TTRI</h2>
+<textarea id="g-portal" placeholder="Satu poin per baris"></textarea>
+</div>
+<div class="card"><h2>Hasil laporan</h2>
+<pre id="g-out"></pre>
+<div class="bar"><button type="button" class="p" id="g-copy">Salin laporan</button></div>
+<p class="hint" id="g-msg"></p>
+</div>
+</div>
+</main>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var CO=["SMI","GCNS","ITSS","QFF"];
+var IDS=["shift","tgl","mulai","selesai","hadir","pulang","ip","td","smh","sm","xm","penting","belum"];
+CO.forEach(function(c){IDS.push("rk_"+c,"r_"+c,"pk_"+c,"p_"+c)});
+var KEY="laporan-shift-draft-v2";
+
+function build(){
+  CO.forEach(function(c){
+    ["rendam","panas"].forEach(function(s){
+      var d=document.createElement("div");d.className="f";
+      var id=s[0]+"_"+c;
+      d.innerHTML='<label for="'+s[0]+'k_'+c+'"><b>'+c+'</b> kode produksi 浇次</label><input id="'+s[0]+'k_'+c+'" placeholder="26D475"><label for="'+id+'" style="margin-top:8px">Catatan (satu per baris)</label><textarea id="'+id+'"></textarea>';
+      $(s).appendChild(d);
+    });
+  });
+}
+
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+
+function bullets(t){
+  return t.split("\n").map(function(s){return s.trim()}).filter(Boolean).map(function(s){return /^[-•]/.test(s)?s:"• "+s});
+}
+
+function section(title,pre){
+  var o=[];
+  CO.forEach(function(c){
+    var kode=$(pre+"k_"+c).value.trim(),b=bullets($(pre+"_"+c).value);
+    if(!kode&&!b.length)return;
+    o.push(c+"连铸"+(kode?" 第"+kode+"浇次":""));
+    b.forEach(function(l){o.push(l)});
+    o.push("");
+  });
+  return o.length?[title].concat(o):[];
+}
+
+function numbered(title,t){
+  var ls=t.split("\n").map(function(s){return s.trim()}).filter(Boolean);
+  if(!ls.length)return [];
+  return [title].concat(ls.map(function(s,i){return (i+1)+". "+s}),[""]);
+}
+
+function gen(){
+  var v=function(i){return $(i).value.trim()};
+  var p=v("tgl").split("-");var tgl=p.length==3?p[2]+"-"+p[1]+"-"+p[0]:"";
+  var n=function(i){return v(i)?v(i)+"支":"支"};
+  var L=["SHIFT : "+v("shift"),tgl+" "+v("mulai")+" - "+v("selesai"),
+  "Yang hadir 实到: "+(v("hadir")?v("hadir")+"人":""),
+  "Keberangkatan yang aman 安全离岗: "+(v("pulang")?v("pulang")+"人":""),"",
+  "inspeksi panas : "+n("ip"),"turun tingkat 降级 : "+n("td"),"SM 手磨: "+n("smh"),"",
+  "SM "+n("sm"),"XM "+n("xm"),""];
+  L=L.concat(section("Pemeriksaan rendaman","r"),section("Pemeriksaan panas","p"),
+  numbered("Penting yang harus dipantau mengenai Kualitas :",$("penting").value),
+  numbered("hal yang belum selesai",$("belum").value));
+  return L.join("\n").replace(/\n+$/,"");
+}
+
+function upd(){
+  $("out").textContent=gen();
+  try{var s={};IDS.forEach(function(i){s[i]=$(i).value});localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+}
+
+function load(){
+  var s=null;
+  try{s=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  if(s)IDS.forEach(function(i){if(s[i]!==undefined)$(i).value=s[i]});
+  if(!$("tgl").value)$("tgl").value=today();
+}
+
+build();load();upd();
+document.addEventListener("input",upd);
+
+$("copy").onclick=function(){
+  var t=gen();
+  function ok(){$("msg").textContent="Laporan disalin. Tinggal tempel ke WhatsApp."}
+  function fb(){
+    var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();
+    try{document.execCommand("copy");ok()}catch(e){$("msg").textContent="Gagal menyalin. Tekan lama teks laporan lalu pilih Salin."}
+    a.remove();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+};
+
+var rt=null;
+$("reset").onclick=function(){
+  var b=$("reset");
+  if(!rt){b.textContent="Yakin? Ketuk lagi";rt=setTimeout(function(){rt=null;b.textContent="Kosongkan form"},3000);return}
+  clearTimeout(rt);rt=null;b.textContent="Kosongkan form";
+  IDS.forEach(function(i){
+    if(i==="shift"||i==="mulai"||i==="selesai")return;
+    $(i).value="";
+  });
+  $("tgl").value=today();$("msg").textContent="Form dikosongkan.";upd();
+};
+
+var TK="tugas-shift-v1",SH={A:"甲",B:"乙",C:"丙"};
+var ABS=[["cuti","休假 Cuti"],["izin","请假 Izin"],["mangkir","旷工 Mangkir"],["sakit","生病 Sakit"],["off","休息 Off"],["belajar","BELAJAR DI RSS"]];
+var POS=[["smi","一期 (SMI)"],["gcns","二期 (GCNS)"],["itss","三期 (ITSS)"],["qff","QFF清丰"],["fp","ITSS-FP 三期方坯"]];
+var PIN=[["m1","1M"],["m2","2M"],["m3","3M"]];
+var T={roster:["ALEX","FRENDI","JERDI","ASRIDAL","ADI","SYUKRI","IBNU","BASRUN","ERMIN","WANDI","DISMAN","SEMRI","TONI","RISAL","OKTA","ASWAR","SYAWAL"].join("\n"),total:17,abs:{},bel:"",s:{pj:"SYAWAL"}};
+ABS.forEach(function(a){T.abs[a[0]]=[]});
+try{var sv=JSON.parse(localStorage.getItem(TK)||"null");if(sv){T.roster=sv.roster||T.roster;T.total=sv.total||T.total;T.bel=sv.bel||"";ABS.forEach(function(a){T.abs[a[0]]=(sv.abs&&sv.abs[a[0]])||[]});T.s=sv.s||T.s}}catch(e){}
+
+function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function ros(){return T.roster.split("\n").map(function(x){return x.trim()}).filter(Boolean)}
+function taken(k){var u=absAll();Object.keys(T.s).forEach(function(j){if(j!==k&&T.s[j])u.push(T.s[j])});return u}
+function selH(k){var c=T.s[k]||"",tk=taken(k),r=ros().filter(function(n){return tk.indexOf(n)<0}),h='<select data-s="'+k+'"><option value="">-</option>';
+  r.forEach(function(n){h+='<option'+(n===c?' selected':'')+'>'+esc(n)+'</option>'});
+  if(c&&r.indexOf(c)<0)h+='<option selected>'+esc(c)+'</option>';
+  return h+'</select>'}
+function absAll(){var u=[];ABS.forEach(function(a){T.abs[a[0]].forEach(function(n){if(u.indexOf(n)<0)u.push(n)})});return u}
+
+function renderT(){
+  var h="";
+  ABS.forEach(function(a){var k=a[0],l=T.abs[k];
+    h+='<div class="f"><label>'+a[1]+'</label><div class="chips">'+l.map(function(n,i){return '<span class="chip" data-r="'+k+'|'+i+'">'+esc(n)+' ×</span>'}).join("")+'</div>'+
+    '<select data-a="'+k+'"><option value="">+ Tambah nama</option>'+ros().filter(function(n){return taken("").indexOf(n)<0}).map(function(n){return '<option>'+esc(n)+'</option>'}).join("")+'</select></div>'});
+  $("t-abs").innerHTML=h;
+  var g="";
+  POS.forEach(function(p){g+='<div class="f"><label>'+p[1]+'</label><div class="g2">'+selH(p[0]+"0")+selH(p[0]+"1")+'</div></div>'});
+  g+='<div class="f"><label>PINTU PERBAIKAN 修磨</label><div class="g3">';
+  PIN.forEach(function(p){g+='<div><label>'+p[1]+'</label>'+selH(p[0])+'</div>'});
+  g+='</div></div><div class="f"><label>5S</label><div class="g2">'+selH("f0")+selH("f1")+'</div></div>'+
+  '<div class="f"><label>Koordinator 协管员</label>'+selH("ko")+'</div><div class="f"><label>Penanggung Jawab 印尼班长</label>'+selH("pj")+'</div>';
+  $("t-pos").innerHTML=g;
+}
+
+function tgen(){
+  var v=function(i){return $(i).value.trim()},p=v("tgl").split("-");
+  var hadir=Math.max(0,(+T.total||0)-absAll().length);
+  var L=["SHIFT "+v("shift")+" ("+SH[v("shift")]+")",p.join("/"),v("mulai")+" - "+v("selesai")+" 印尼员工应到 : "+(T.total||0)+"人","实到 : "+hadir+"人"];
+  ABS.forEach(function(a){var n=T.abs[a[0]].join(", ");if(a[0]==="belajar"&&n&&T.bel)n+=" ("+T.bel+")";L.push(a[1]+" : "+(n||"-"))});
+  L.push("");
+  POS.forEach(function(q){L.push(q[1]);L.push("- "+(T.s[q[0]+"0"]||""));L.push("- "+(T.s[q[0]+"1"]||""));L.push("")});
+  L.push("PINTU PERBAIKAN 修磨 :");
+  PIN.forEach(function(q){L.push(q[1]+" : "+(T.s[q[0]]||""))});
+  L.push("");
+  L.push("5S : "+[T.s.f0,T.s.f1].filter(Boolean).join(", "));
+  L.push("Koordinator 协管员 : "+(T.s.ko||"-"));
+  L.push("Penanggung Jawab 印尼班长 : "+(T.s.pj||""));
+  return L.join("\n");
+}
+
+function tupd(){
+  var ab=absAll(),tot=+T.total||0,as=[];
+  Object.keys(T.s).forEach(function(k){if(T.s[k])as.push(T.s[k])});
+  var h="<b>实到: "+Math.max(0,tot-ab.length)+" dari "+tot+"</b>";
+  var dup=as.filter(function(n,i){return as.indexOf(n)!==i}).filter(function(n,i,a){return a.indexOf(n)===i});
+  var bad=as.filter(function(n,i){return ab.indexOf(n)>=0&&as.indexOf(n)===i});
+  var un=ros().filter(function(n){return ab.indexOf(n)<0&&as.indexOf(n)<0});
+  if(dup.length)h+='<div class="warn">Ditugaskan di lebih dari satu pos: '+esc(dup.join(", "))+'</div>';
+  if(bad.length)h+='<div class="warn">Tidak hadir tapi ditugaskan: '+esc(bad.join(", "))+'</div>';
+  if(un.length)h+='<div>Belum dapat tugas: '+esc(un.join(", "))+'</div>';
+  $("t-sum").innerHTML=h;
+  $("t-out").textContent=tgen();gsync();
+  try{localStorage.setItem(TK,JSON.stringify(T))}catch(e){}
+}
+
+$("t-roster").value=T.roster;$("t-total").value=T.total;$("t-bel").value=T.bel;
+renderT();tupd();
+
+var tb=$("tab-tgs");
+tb.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.dataset.a){if(t.value)T.abs[t.dataset.a].push(t.value);renderT()}
+  else if(t.dataset.s){T.s[t.dataset.s]=t.value;renderT()}
+  tupd();
+});
+tb.addEventListener("click",function(e){
+  var r=e.target.dataset&&e.target.dataset.r;
+  if(r){var x=r.split("|");T.abs[x[0]].splice(+x[1],1);renderT();tupd()}
+});
+tb.addEventListener("input",function(e){
+  var id=e.target.id;
+  if(id==="t-roster"){T.roster=e.target.value;renderT()}
+  else if(id==="t-total"){T.total=e.target.value}
+  else if(id==="t-bel"){T.bel=e.target.value.trim()}
+  else return;
+  tupd();
+});
+document.addEventListener("input",function(e){if(["shift","tgl","mulai","selesai"].indexOf(e.target.id)>=0)tupd()});
+document.addEventListener("change",function(e){if(e.target.id==="shift")tupd()});
+
+document.querySelectorAll(".tabs button").forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
+    $("tab-lap").hidden=b.dataset.tab!=="lap";$("tab-tgs").hidden=b.dataset.tab!=="tgs";$("tab-gs").hidden=b.dataset.tab!=="gs";
+  };
+});
+
+$("t-copy").onclick=function(){
+  var t=tgen();
+  function ok(){$("t-msg").textContent="Pembagian tugas disalin. Tinggal tempel ke WhatsApp."}
+  function fb(){
+    var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();
+    try{document.execCommand("copy");ok()}catch(e){$("t-msg").textContent="Gagal menyalin. Tekan lama teks hasil lalu pilih Salin."}
+    a.remove();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+};
+
+var trt=null;
+$("t-reset").onclick=function(){
+  var b=$("t-reset");
+  if(!trt){b.textContent="Yakin? Ketuk lagi";trt=setTimeout(function(){trt=null;b.textContent="Kosongkan tugas"},3000);return}
+  clearTimeout(trt);trt=null;b.textContent="Kosongkan tugas";
+  ABS.forEach(function(a){T.abs[a[0]]=[]});T.bel="";$("t-bel").value="";T.s={pj:"SYAWAL"};
+  renderT();tupd();$("t-msg").textContent="Pembagian tugas dikosongkan.";
+};
+
+var GK="gs-qmss-v1",GN=["g-total","g-hadir","g-ko","g-cuti","g-izin","g-sakit","g-off","g-bel"];
+function gx(t,i){var l=$(i).value.split("\n").map(function(x){return x.trim()}).filter(Boolean).map(function(x){return /^[-•]/.test(x)?x:"- "+x});return l.length?["",t].concat(l):[]}
+function ggen(){
+  var v=function(i){return $(i).value.trim()},p=v("tgl").split("-");
+  var li=function(t){return t.split("\n").map(function(x){return x.trim()}).filter(Boolean).map(function(x){return /^[-•]/.test(x)?x:"- "+x})};
+  var L=["Divisi 车间: "+v("g-div")+" | Shift 班组("+v("shift")+").","Tanggal 日期: "+p.join("/"),
+  "Indo harusnya hadir : ("+v("g-total")+") orang","Yang hadir : ("+v("g-hadir")+") orang",
+  "印尼员工应到: ("+v("g-total")+")人, 实到 ("+v("g-hadir")+")人.",
+  "Koordinator lapangan","现场协管 : "+v("g-ko")+"人.","Cuti 休假 : "+v("g-cuti")+"人.","Izin 请假 : "+v("g-izin")+"人.",
+  "Sakit 病假 : "+v("g-sakit")+"人.","OFF wajib 正常休: "+v("g-off")+"人.","Belajar QM.RZ : "+v("g-bel")+"人","",
+  "Konten Briefing:"].concat(li($("g-brief").value),["","Konten khusus :"],li($("g-khusus").value),gx("Pelatihan terakhir :","g-latih"),gx("Penyampaian portal TTRI :","g-portal"));
+  return L.join("\n");
+}
+function gsync(){
+  var on=$("g-auto").checked;
+  if(on){
+    var n=function(k){return T.abs[k].length},tot=+T.total||0;
+    var m={"g-total":tot,"g-hadir":Math.max(0,tot-absAll().length),"g-ko":T.s.ko?1:0,"g-cuti":n("cuti"),"g-izin":n("izin"),"g-sakit":n("sakit"),"g-off":n("off"),"g-bel":n("belajar")};
+    Object.keys(m).forEach(function(k){$(k).value=m[k]});
+  }
+  ["g-total","g-hadir","g-ko","g-cuti","g-izin","g-sakit","g-off","g-bel"].forEach(function(k){$(k).disabled=on});
+  $("g-out").textContent=ggen();
+}
+function gupd(){
+  gsync();
+  try{var o={auto:$("g-auto").checked};["g-div","g-brief","g-khusus","g-latih","g-portal"].concat(GN).forEach(function(k){o[k]=$(k).value});localStorage.setItem(GK,JSON.stringify(o))}catch(e){}
+}
+try{
+  var gs=JSON.parse(localStorage.getItem(GK)||"null");
+  if(gs){["g-div","g-brief","g-khusus","g-latih","g-portal"].concat(GN).forEach(function(k){if(gs[k]!==undefined)$(k).value=gs[k]});$("g-auto").checked=gs.auto!==false}
+}catch(e){}
+gupd();
+$("tab-gs").addEventListener("input",gupd);
+$("tab-gs").addEventListener("change",gupd);
+$("g-copy").onclick=function(){
+  var t=ggen();
+  function ok(){$("g-msg").textContent="Laporan disalin. Tinggal tempel ke WhatsApp."}
+  function fb(){
+    var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();
+    try{document.execCommand("copy");ok()}catch(e){$("g-msg").textContent="Gagal menyalin. Tekan lama teks laporan lalu pilih Salin."}
+    a.remove();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+};
+</script>
+</body>
+</html>
